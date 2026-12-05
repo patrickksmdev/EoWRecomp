@@ -20,6 +20,10 @@
 
 ---
 
+> [!CAUTION]
+> **This repository is archived and will no longer receive updates.**
+> Development on this fork has ended after `v0.6.0`. If you are looking for an actively maintained and more complete *Echoes of Wisdom* recompilation, check out **[ReTri](https://github.com/peiikai/ReTri)**.
+
 EoWRecomp translates the game's ARM64 machine code into C ahead of time and recompiles it for the host PC. Its runtime replaces the Switch operating-system services used by the game and implements the NVN graphics API on top of Vulkan. This fork is built from [requiemjota88/EoWRecomp](https://github.com/requiemjota88/EoWRecomp) (`beta 1`) with backported improvements from [tcsenpai/EoWRecomp](https://github.com/tcsenpai/EoWRecomp) and [LAS Recomp](https://github.com/peiikai/LASRecomp), plus Linux-specific fixes.
 
 > [!IMPORTANT]
