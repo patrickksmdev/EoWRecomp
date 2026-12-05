@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img alt="status" src="https://img.shields.io/badge/status-v0.5.0-orange">
+  <img alt="status" src="https://img.shields.io/badge/status-v0.6.0-orange">
   <img alt="platform" src="https://img.shields.io/badge/target-Linux%20x86--64-blue">
   <img alt="graphics" src="https://img.shields.io/badge/graphics-Vulkan-red">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
@@ -26,9 +26,17 @@ EoWRecomp translates the game's ARM64 machine code into C ahead of time and reco
 > **Linux x86-64 (Vulkan) is the active tested target in this fork.** Windows, macOS, and Android builds inherited from upstream are not tested here.
 
 > [!WARNING]
-> **No game files are included.** You must provide your own legally obtained copy of *The Legend of Zelda: Echoes of Wisdom* v1.0.0 (title ID `01008CF01BAAC000`) and your own `prod.keys`. The repository does not provide game files, keys, or instructions for obtaining them.
+> **No game files are included.** You must provide your own legally obtained copy of *The Legend of Zelda: Echoes of Wisdom* v1.0.0 or v1.1.0 (title ID `01008CF01BAAC000`; for 1.1.0, place the update `.nsp` in the same folder as the base game package) and your own `prod.keys`. The repository does not provide game files, keys, or instructions for obtaining them.
 
-## Linux progress (`v0.5.0`)
+## What's new in `v0.6.0`
+
+- **Echoes of Wisdom v1.1.0 support ([PR #2](https://github.com/patrickksmdev/EoWRecomp/pull/2) by @shkankin):** place the v1.1.0 update `.nsp` alongside the base `.xci`/`.nsp` package to play v1.1.0 in place (adds `IndirectStorage` / `AesCtrEx` RomFS layering, `DT_GNU_HASH`/`DT_RELR` module loading, and `am`/`audio`/`hid` updates).
+- **Windows / NVIDIA stability & build fixes ([PR #1](https://github.com/patrickksmdev/EoWRecomp/pull/1) by @shkankin):** validates feedback snapshots to prevent `VK_ERROR_DEVICE_LOST` on NVIDIA, defers `gmem_import` cleanup until GPU completion, saves pipeline caches asynchronously off the render thread, fixes POSIX `rename()` on Windows and `eowgame.dll` import-library linking, and adds `VK_NV_device_diagnostic_checkpoints` + `tools/vsemu.py`.
+- **Linux RADV crash fix ([PR #5](https://github.com/patrickksmdev/EoWRecomp/pull/5) by @shkankin):** enables `VK_EXT_extended_dynamic_state` when supported so Mesa/RADV creates its PS epilog cache (fixes void rift crash).
+- **AppImage font bundling ([PR #3](https://github.com/patrickksmdev/EoWRecomp/pull/3) by @shkankin):** ships `DejaVuSans.ttf` in the AppImage for systems without a system font substitute (e.g. Bazzite / Fedora Atomic).
+- **F1 FPS limit warning:** clarifies in the Display menu that running above `60` fps (`120` or `Unlimited`) can cause physics and gameplay bugs.
+
+## Linux progress (`v0.6.0`)
 
 - **Most of the overworld explored smoothly + playable through the 2nd dungeon (Gerudo Desert):** intro, Hyrule Castle Town, Suthorn Village, Still World (Rifts), 2D sections, first dungeon, and Gerudo Desert dungeon with audio, working save/load, and zero freezes.
 - **Ahead-of-time shader preparation (`shader_prep`):** pre-translates and compiles 1,173+ known shader variants from your own game files on the start screen (plus automatic `cache/shader_seen.txt` for newly encountered variants), with `Sync` shader mode enabled by default for zero pop-in.
@@ -39,10 +47,10 @@ EoWRecomp translates the game's ARM64 machine code into C ahead of time and reco
 - **GPU-side indirect draws (`vkCmdDrawIndirect` / `vkCmdDrawIndexedIndirect`):** eliminated mid-frame CPU flush stalls and added live tracking for GPU-written constant buffers.
 - **Smart shader compilation & pre-warming:** pre-warms shaders on `nvnProgramSetShaders` using the active window origin/depth mode and waits synchronously on critical fullscreen/compute passes (`Smart` / `Sync` / `Async` selectable in the `F1` menu), eliminating lighting/scene flicker.
 - **VSync & FPS limit:** toggle VSync and cap FPS (`30` / `60` / `120` / `Unlimited`) from the `F1` → **Display** menu.
-- **XCI extraction & AppImage:** HFS0 `.xci` support in `tools/nca_extract.py` and standalone x86-64 AppImages (`build/dist/EoWRecomp-v0.5.0-linux-x86_64.AppImage`).
+- **XCI extraction & AppImage:** HFS0 `.xci` support in `tools/nca_extract.py` and standalone x86-64 AppImages (`build/dist/EoWRecomp-v0.6.0-linux-x86_64.AppImage`).
 
 ### Known issues
-- **Map screen >120 FPS:** keep `FPS limit` at `60` or `120` (running at `144+` fps currently inverts the analog stick on the map screen).
+- **Running above 60 FPS:** keep `FPS limit` at `60` (or `30`) — running at `120` or `Unlimited` can cause physics/gameplay bugs (such as immediately diving back into water in Zora caves, or map stick inversion at `144+` fps).
 - **Untested platforms:** Windows, macOS, and Android builds are inherited from upstream and untested in this fork (automated Windows x64 builds are generated via GitHub Actions).
 
 ## Running & Building on Linux
@@ -50,8 +58,8 @@ EoWRecomp translates the game's ARM64 machine code into C ahead of time and reco
 ### AppImage (recommended)
 Download the latest AppImage from [Releases](https://github.com/patrickksmdev/EoWRecomp/releases):
 ```bash
-chmod +x EoWRecomp-v0.5.0-linux-x86_64.AppImage
-./EoWRecomp-v0.5.0-linux-x86_64.AppImage
+chmod +x EoWRecomp-v0.6.0-linux-x86_64.AppImage
+./EoWRecomp-v0.6.0-linux-x86_64.AppImage
 ```
 On first launch, select the folder containing your `.nsp`/`.xci` and `prod.keys`. The launcher will extract ExeFS and compile `eowgame.so` locally.
 

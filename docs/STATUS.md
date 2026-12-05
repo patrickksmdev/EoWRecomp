@@ -1,6 +1,13 @@
 # Status
 
-Atualizado: 2026-11-24 (sessão 9: Windows / RTX 3070 — ver abaixo). Antes: 2026-11-20 (sessão 8: Linux x86-64 / RX 7600 RADV — `v0.5.0`: pré-compilação de shaders no launcher (`shader_prep`), padrão `SHADER_SYNC`, suporte ao RecompLauncher e correção da iluminação/IBL dinâmica de cubemap).
+Atualizado: 2026-12-05 (`v0.6.0` — suporte a Echoes of Wisdom 1.1.0, correções RADV/NVIDIA/Windows/AppImage dos PRs #1, #2, #3 e #5, e aviso de FPS no menu F1). Antes: 2026-11-24 (sessão 9: Windows / RTX 3070 — ver abaixo) e 2026-11-20 (sessão 8: Linux x86-64 / RX 7600 RADV — `v0.5.0`).
+
+## `v0.6.0` (2026-12-05)
+- **PR #2 (`@shkankin`):** suporte a **Echoes of Wisdom 1.1.0** (update `.nsp` v196608 lido em conjunto com o jogo base, `DT_GNU_HASH`/`DT_RELR` no loader e adaptações de `am`, `audio` e `hid` para o SDK mais novo).
+- **PR #1 (`@shkankin`):** correções de estabilidade no **Windows / NVIDIA** (`resolve_feedback` valida tamanho/formato/aspecto do snapshot evitando `VK_ERROR_DEVICE_LOST`, `gmem_import` adia liberação de buffers antigos, salvamento assíncrono do pipeline cache, `plat_rename` POSIX no Windows, fix do link de `eowgame.dll` no `Makefile` e ferramentas de diagnóstico).
+- **PR #5 (`@shkankin`):** habilita `VK_EXT_extended_dynamic_state` no Vulkan, corrigindo crash no Mesa/RADV (PS epilog cache) na fenda após o primeiro Ganon.
+- **PR #3 (`@shkankin`):** inclui `DejaVuSans.ttf` no AppImage para sistemas sem fonte substituta instalada (ex.: Bazzite / Fedora Atomic).
+- **Menu F1:** adicionada observação na opção **FPS limit** alertando que rodar acima de 60 fps (`120` ou `Unlimited`) pode causar bugs de física/jogabilidade (ex.: re-mergulho ao sair da água em cavernas do Lago Zora).
 
 ## Sessão 9 (2026-11-24): Windows 11 / RTX 3070 Laptop (NVIDIA, Vulkan 1.4) — este tree no Windows
 

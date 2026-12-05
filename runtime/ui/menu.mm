@@ -449,7 +449,7 @@ static void tab_display(void) {
         int fi = 1;
         for (int i = 0; i < 4; i++) if (fps_vals[i] == g_settings.fps_limit) fi = i;
         if (opt_choice("FPS limit", &fi, fps_lbls, 4, 1,
-                       "Caps the maximum frame rate on the host. 60 matches the Switch's target; Unlimited lets VSync or your GPU decide."))
+                       "Caps the maximum frame rate on the host. 60 matches the Switch's target; going above 60 (120 or Unlimited) can cause physics and gameplay bugs."))
             g_settings.fps_limit = fps_vals[fi];
     }
 

@@ -94,7 +94,7 @@ static void save_png(id<MTLTexture> tex, const char *path) {
 static const char *game_version(const std::string &main_path) { return rt_game_version_file(main_path.c_str()); }
 // The release tag this build is (also names the release files; Makefile / tools/bundle_macos.sh / make_dmg.sh read
 // it): alpha_<n> while the game isn't playable, beta_<n> until 1.0, then v<major>.<minor>.<patch>.
-#define EOWRECOMP_VERSION "v0.5.0"
+#define EOWRECOMP_VERSION "v0.6.0"
 extern "C" const char *eowrecomp_version(void) { return EOWRECOMP_VERSION; }
 
 // ------------------------------------------------------------------ update check
